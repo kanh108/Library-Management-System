@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block page_name %}Reports{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">INSIGHTS</div><h1>Transaction reports</h1><p class="muted">A complete history of books issued and returned.</p></div></div>
+<div class="panel table-panel"><table><thead><tr><th>ID</th><th>STUDENT</th><th>BOOK</th><th>ISSUED</th><th>DUE</th><th>RETURNED</th><th>STATUS</th><th>FINE</th></tr></thead><tbody>{% for r in rows %}<tr><td>#{{ r.transaction_id }}</td><td>{{ r.student }}</td><td><b>{{ r.book }}</b></td><td>{{ r.issue_date.strftime('%d %b %Y') }}</td><td>{{ r.due_date.strftime('%d %b %Y') }}</td><td>{{ r.return_date.strftime('%d %b %Y') if r.return_date else '—' }}</td><td><span class="pill {{ 'overdue' if r.display_status=='Overdue' else 'issued' if r.status=='Issued' else 'returned' }}">{{ r.display_status }}</span></td><td>₹{{ '%.2f'|format(r.fine_amount) }}</td></tr>{% else %}<tr><td colspan="8" class="empty">No transactions recorded yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

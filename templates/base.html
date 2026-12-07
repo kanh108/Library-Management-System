@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}LibraryDesk{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+{% if session.get('admin_id') %}
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon">L</span><span>Library<span class="brand-light">Desk</span></span></div>
+  <div class="side-label">WORKSPACE</div>
+  <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint=='dashboard' else '' }}">▦ <span>Overview</span></a>
+  <a href="{{ url_for('books') }}" class="{{ 'active' if request.endpoint=='books' else '' }}">▤ <span>Books</span></a>
+  <a href="{{ url_for('students') }}" class="{{ 'active' if request.endpoint=='students' else '' }}">♙ <span>Students</span></a>
+  <a href="{{ url_for('issue') }}" class="{{ 'active' if request.endpoint in ['issue','return_book'] else '' }}">⇄ <span>Issue & Return</span></a>
+  <a href="{{ url_for('reports') }}" class="{{ 'active' if request.endpoint=='reports' else '' }}">▥ <span>Reports</span></a>
+  <div class="sidebar-bottom"><div class="avatar">{{ session.get('admin_name','A')[0] }}</div><div><b>{{ session.get('admin_name') }}</b><small>Administrator</small></div><a class="logout" href="{{ url_for('logout') }}">↗</a></div>
+</aside>
+{% endif %}
+<main class="{{ 'main-with-sidebar' if session.get('admin_id') else 'login-main' }}">
+{% if session.get('admin_id') %}
+<header class="topbar"><div><span class="muted">Workspace / </span><b>{% block page_name %}Overview{% endblock %}</b></div><div class="top-right"><span class="live-dot"></span> Library system online <span class="top-avatar">{{ session.get('admin_name','A')[0] }}</span></div></header>
+{% endif %}
+<div class="content">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</div></main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

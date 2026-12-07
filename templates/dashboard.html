@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block page_name %}Overview{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">LIBRARY OVERVIEW</div><h1>Good day, {{ session.get('admin_name','Admin').split()[0] }} <span class="wave">✦</span></h1><p class="muted">Here's what's happening in your library today.</p></div><a class="btn primary" href="{{ url_for('issue') }}">＋ Issue a book</a></div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-top"><span>Total book titles</span><span class="stat-icon purple">▤</span></div><strong>{{ stats[0] }}</strong><small>Registered titles</small></div>
+<div class="stat-card"><div class="stat-top"><span>Available copies</span><span class="stat-icon green">✓</span></div><strong>{{ stats[1] }}</strong><small>Ready to borrow</small></div>
+<div class="stat-card"><div class="stat-top"><span>Active students</span><span class="stat-icon blue">♙</span></div><strong>{{ stats[2] }}</strong><small>Registered members</small></div>
+<div class="stat-card"><div class="stat-top"><span>Books issued</span><span class="stat-icon orange">⇄</span></div><strong>{{ stats[3] }}</strong><small>Currently with students</small></div>
+</div>
+<div class="section-head"><div><h2>Recent activity</h2><p class="muted">Latest book transactions</p></div><a class="text-link" href="{{ url_for('reports') }}">View all reports →</a></div>
+<div class="panel table-panel"><table><thead><tr><th>STUDENT</th><th>BOOK TITLE</th><th>ISSUED ON</th><th>DUE DATE</th><th>STATUS</th></tr></thead><tbody>
+{% for row in recent %}<tr><td><b>{{ row.student }}</b></td><td>{{ row.book }}</td><td>{{ row.issue_date.strftime('%d %b %Y') }}</td><td>{{ row.due_date.strftime('%d %b %Y') }}</td><td><span class="pill {{ 'overdue' if row.due_date < today else 'issued' }}">{{ 'Overdue' if row.due_date < today else 'Issued' }}</span></td></tr>{% else %}<tr><td colspan="5" class="empty">No transactions yet. Issue your first book.</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="quick-grid"><a class="quick-card" href="{{ url_for('books') }}"><span class="quick-icon">＋</span><b>Add a new book</b><small>Grow your library collection</small></a><a class="quick-card" href="{{ url_for('students') }}"><span class="quick-icon">♙</span><b>Register a student</b><small>Add a library member</small></a><a class="quick-card" href="{{ url_for('reports') }}"><span class="quick-icon">▥</span><b>View reports</b><small>Track lending activity</small></a></div>
+{% endblock %}

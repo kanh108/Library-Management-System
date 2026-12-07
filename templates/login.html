@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Admin Login | LibraryDesk{% endblock %}
+{% block content %}
+<div class="login-card"><div class="brand login-brand"><span class="brand-icon">L</span><span>Library<span class="brand-light">Desk</span></span></div>
+<div class="eyebrow">LIBRARY MANAGEMENT SYSTEM</div><h1>Welcome back</h1><p class="muted">Sign in to manage your library workspace.</p>
+<form method="post" class="stack-form"><label>Username</label><input name="username" required placeholder="Enter admin username"><label>Password</label><input name="password" type="password" required placeholder="Enter password"><button class="btn primary full">Sign in <span>→</span></button></form>
+<div class="demo-hint">Demo login: <b>admin</b> / <b>Admin@123</b></div></div>
+{% endblock %}
